@@ -14,6 +14,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.TransactionException;
 
 import java.util.UUID;
 
@@ -63,7 +64,9 @@ public class StartupWarmUp implements ApplicationRunner {
             chessService.getActiveGames(NO_PLAYER);
             chessService.getOpenGames();
             chessService.getHistory(NO_PLAYER, PageRequest.of(0, 1));
-        } catch (DataAccessException e) {
+        } catch (DataAccessException | TransactionException e) {
+            // TransactionException: no connection for a @Transactional read (CannotCreateTransactionException) is not
+            // a DataAccessException
             log.warn("Game queries not warmed at startup ({}) - the first requests run them cold", e.getMessage());
         }
     }

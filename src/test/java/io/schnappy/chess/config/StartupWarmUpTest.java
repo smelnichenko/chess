@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
@@ -79,5 +80,15 @@ class StartupWarmUpTest {
 
         assertThatCode(() -> warmUp.run(args)).doesNotThrowAnyException();
         verify(chessService).getActiveGames(StartupWarmUp.NO_PLAYER);
+    }
+
+    @Test
+    void noDatabaseConnectionForATransactionalReadDoesNotStopTheStart() throws KeySourceException {
+        when(keys.get(any(JWKSelector.class), isNull())).thenReturn(List.of());
+        when(chessService.getActiveGames(StartupWarmUp.NO_PLAYER))
+                .thenThrow(new CannotCreateTransactionException("no connection"));
+        var args = new DefaultApplicationArguments();
+
+        assertThatCode(() -> warmUp.run(args)).doesNotThrowAnyException();
     }
 }
