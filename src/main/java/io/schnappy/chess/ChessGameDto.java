@@ -1,5 +1,6 @@
 package io.schnappy.chess;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Value;
 import tools.jackson.databind.annotation.JsonDeserialize;
@@ -29,6 +30,9 @@ public class ChessGameDto {
     String blackPlayerUuid;
     String drawOfferedByUuid;
     Integer aiDifficulty;
+    // text as the REST API writes it: Kafka's JSON mapper writes a time as seconds since 1970 unless told (the live pages
+    // read this off Centrifugo)
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     Instant updatedAt;
 
     public static ChessGameDto from(ChessGame game) {
