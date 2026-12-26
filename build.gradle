@@ -103,7 +103,7 @@ dependencyCheck {
     failBuildOnCVSS = 9
     analyzers {
         assemblyEnabled = false
-        nodeEnabled = false
+        nodePackage { enabled = false }
         retirejs { enabled = false }
     }
     nvd {
