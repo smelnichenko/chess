@@ -36,7 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * remove the in-mesh impersonation path, this filter verifies the Bearer
  * token's signature against the Keycloak JWKS itself (via {@link JwtDecoder})
  * and derives identity and roles from the <em>validated</em> claims — the
- * spoofable {@code X-User-*} request headers are no longer trusted.
+ * spoofable {@code X-User-*} request headers are not trusted.
  *
  * <p>A request without a Bearer token proceeds unauthenticated (public routes
  * are permitted by the security config); a request with an invalid or forged

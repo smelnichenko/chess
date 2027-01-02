@@ -75,8 +75,8 @@ class GatewayAuthFilterTest {
 
     @Test
     void spoofedHeadersWithoutToken_doesNotAuthenticate() throws Exception {
-        // The core of the fix: X-User-* headers are no longer trusted, so an
-        // east-west caller cannot impersonate a user by setting them.
+        // X-User-* headers are not trusted, so an east-west caller cannot
+        // impersonate a user by setting them.
         var request = new MockHttpServletRequest();
         request.addHeader("X-User-UUID", TEST_UUID.toString());
         request.addHeader("X-User-Email", "attacker@example.com");

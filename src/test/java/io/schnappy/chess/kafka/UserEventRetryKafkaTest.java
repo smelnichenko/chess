@@ -385,7 +385,7 @@ class UserEventRetryKafkaTest {
     /**
      * Every header of the dead letter as the nightly backup dumps it - text: valid UTF-8, one line, no tab and no 0x1E
      * (its separators). Spring's own partition, offset and timestamp headers are binary and its stack trace spans
-     * lines: one such record made the dump refuse every topic.
+     * lines: the dump refuses such a record.
      */
     private static void backupSafe(ConsumerRecord<?, ?> rec) {
         for (Header h : rec.headers()) {

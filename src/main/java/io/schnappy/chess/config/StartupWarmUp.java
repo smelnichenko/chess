@@ -19,13 +19,12 @@ import org.springframework.transaction.TransactionException;
 import java.util.UUID;
 
 /**
- * Does before readiness what the first requests did on the way: Boot runs every {@link ApplicationRunner} before it
- * reports the app ready, so Kubernetes routes no traffic here until this returns.
+ * Does before readiness what the first requests would do on the way (the Keycloak key fetch over TLS, the first
+ * queries): Boot runs every {@link ApplicationRunner} before it reports the app ready, so Kubernetes routes no traffic
+ * here until this returns.
  *
- * <p>Measured on the Vagrant copy after a restart: the first {@code GET /api/chess/games} took 0.4-0.55 s (the
- * Keycloak key fetch over TLS, the first queries) and the next ones under 30 ms. Both steps are best effort: a Keycloak
- * or database that does not answer here is logged and the first request does the work, as before - Keycloak is no
- * startup dependency.
+ * <p>Both steps are best effort: a Keycloak or database that does not answer here is logged and the first request
+ * does the work - Keycloak is no startup dependency.
  */
 @Slf4j
 @Component

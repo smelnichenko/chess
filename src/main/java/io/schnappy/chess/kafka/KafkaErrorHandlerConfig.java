@@ -41,7 +41,7 @@ import java.util.Map;
 
 /**
  * A Kafka record whose listener failed is never skipped. Spring's default tries it ten times within milliseconds, then
- * logs it and commits past it: a user event read while Postgres restarted was lost from the chess users table. Here
+ * logs it and commits past it: a user event read while Postgres restarts is lost from the chess users table. Here
  * it is retried, blocking - the listener's one consumer thread waits, every partition it reads with it (no retry
  * topic: that reorders):
  * <ul>
@@ -135,7 +135,7 @@ public class KafkaErrorHandlerConfig {
      * not JSON then fails in the wrapper, not in the poll - the handler keeps it on the .DLT and the partition moves
      * on. A poll that fails is no record the handler can recover: the listener polls that offset for ever. Chess's
      * application.yml names the wrapper already; this keeps it so if a deployment's configuration names the bare
-     * JsonDeserializer (monitor's ConfigMap did).
+     * JsonDeserializer.
      */
     @Bean
     DefaultKafkaConsumerFactoryCustomizer valueDeserializerWrapped() {

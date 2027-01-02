@@ -19,8 +19,8 @@ import java.util.UUID;
  * ensure-user endpoint to trigger provisioning via Kafka events.
  *
  * <p>The call relays the caller's own validated Bearer token (taken from the
- * current request) so the admin service can re-validate it — admin no longer
- * trusts X-User-* headers. {@code email}/{@code roles} are derived by admin
+ * current request) so the admin service can re-validate it — admin does not
+ * trust X-User-* headers. {@code email}/{@code roles} are derived by admin
  * from that same token, so they are not forwarded here.
  */
 @Component

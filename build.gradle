@@ -42,7 +42,7 @@ dependencies {
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1'
     runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
     // Swap the default OkHttp-based OTLP sender for the JDK HttpClient
-    // sender. OkHttp sender (v1.55.0) doesn't configure readTimeout/
+    // sender. The OkHttp sender doesn't configure readTimeout/
     // writeTimeout, so OkHttp's 10s defaults cap every export — even
     // when management.opentelemetry.tracing.export.otlp.timeout=30s.
     implementation('org.springframework.boot:spring-boot-starter-opentelemetry') {
@@ -51,8 +51,8 @@ dependencies {
     runtimeOnly 'io.opentelemetry:opentelemetry-exporter-sender-jdk'
     runtimeOnly 'org.postgresql:postgresql'
     runtimeOnly 'com.fasterxml.jackson.core:jackson-databind'
-    // and its java.time module (the messages' Instant fields): springdoc 3.1's swagger-core-jakarta brought it, 3.2's
-    // swagger-core does not - without it spring-kafka's mapper fails every message with a time in it
+    // and its java.time module (the messages' Instant fields): without it spring-kafka's mapper fails every message
+    // with a time in it
     runtimeOnly 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
 
     compileOnly 'org.projectlombok:lombok'

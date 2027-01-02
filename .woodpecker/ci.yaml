@@ -1,9 +1,8 @@
 # CI: Run tests on push to non-main branches
 
-# ONE run per change: the pull request's. Excluding main from the push trigger stopped the merge
-# commit building twice, but every push to a branch that HAS an open PR still fired both pipelines -
-# two identical runs of the same sha, racing for the same agent. Nothing lands here without a PR, so
-# the PR run is the gate; deployment is untouched, cd.yaml still runs on push.
+# One run per change: the pull request's. A push trigger too would run the same sha twice for a
+# branch with an open PR. Nothing lands here without a PR, so the PR run is the gate; cd.yaml
+# deploys on push to main.
 when:
   - event: pull_request
 
@@ -76,10 +75,9 @@ steps:
       - export GRADLE_USER_HOME=/cache/gradle/pool/$home
       - mkdir -p "$GRADLE_USER_HOME"
       - 'echo "$CI_REPO pipeline $CI_PIPELINE_NUMBER step $CI_STEP_NAME since $(date -u +%FT%TZ)" > "/cache/gradle/pool/$home.holder"'
-      # Pull requests analyse into their OWN project (schnappy-chess-pr): SonarQube CE has no branch analysis, and pull
-      # requests writing into schnappy-chess mixed main's record with every branch's - its dashboard showed whoever
-      # pushed last (masi's split, 2026-09-20; this repo's 2026-11-16). cd.yaml analyses main into schnappy-chess.
-      # A missing token fails the gate: one that skips itself green is a gate nobody enforces.
+      # Pull requests analyse into their own project (schnappy-chess-pr): SonarQube CE has no branch analysis, and pull
+      # requests writing into schnappy-chess would mix main's record with every branch's. cd.yaml analyses main into
+      # schnappy-chess. A missing token fails the gate: one that skips itself green is a gate nobody enforces.
       - '[ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_HOST_URL" ] || { echo "SONAR_TOKEN or SONAR_HOST_URL is missing: the quality gate cannot be checked"; exit 1; }'
       - ./gradlew sonar --no-daemon -Dsonar.projectKey=schnappy-chess-pr -Dsonar.projectName='Schnappy Chess (pull requests)'
     backend_options:

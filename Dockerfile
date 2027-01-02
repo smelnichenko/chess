@@ -17,7 +17,7 @@ FROM eclipse-temurin:25.0.5.1_2-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756
 
 WORKDIR /app
 
-# Liquibase 4.30+ sends product-usage analytics to liquibase.com on every start unless told not to
+# Liquibase sends product-usage analytics to liquibase.com on every start unless told not to
 ENV LIQUIBASE_ANALYTICS_ENABLED=false
 
 RUN groupadd -r app && useradd -r -g app app

@@ -31,9 +31,8 @@ import java.util.stream.Collectors;
  * their expiry.
  *
  * <p>Spring Security's own JWK source caches the key set for five minutes with refresh-ahead off: the first request
- * after a start fetched it from Keycloak (on the Pis, over TLS), and so did the first request after every expiry - one
- * request per pod every five minutes waited on Keycloak. This source refreshes the set on a schedule before it expires,
- * and {@link StartupWarmUp} fetches it before the app reports ready. Boot's decoder stays as configured (its
+ * after a start, and after every expiry, waits on Keycloak. This source refreshes the set on a schedule before it
+ * expires, and {@link StartupWarmUp} fetches it before the app reports ready. Boot's decoder stays as configured (its
  * algorithms, issuer validation and type check): only its key selector is replaced, with the same algorithms. Present
  * where Boot builds that decoder - a JWK set URI is configured.
  *
@@ -52,7 +51,7 @@ import java.util.stream.Collectors;
 @ConditionalOnProperty(prefix = "spring.security.oauth2.resourceserver.jwt", name = "jwk-set-uri")
 public class KeycloakKeysConfig {
 
-    /** Nimbus's defaults, as Spring Security's source had them: five minutes, at most 15 s for one refresh. */
+    /** Nimbus's defaults, as Spring Security's own source has them: five minutes, at most 15 s for one refresh. */
     static final Duration CACHE_TTL = Duration.ofMillis(JWKSourceBuilder.DEFAULT_CACHE_TIME_TO_LIVE);
     static final Duration REFRESH_TIMEOUT = Duration.ofMillis(JWKSourceBuilder.DEFAULT_CACHE_REFRESH_TIMEOUT);
     /** The background refresh starts this long before the cached set expires. */

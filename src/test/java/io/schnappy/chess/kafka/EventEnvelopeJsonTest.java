@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * The event as the live pages get it: Centrifugo passes the Kafka record's bytes on unchanged. Its times are text, as the
- * REST API writes them - as a number of seconds (Kafka's mapper's way) a page showed January 1970.
+ * REST API writes them - as a number of seconds (Kafka's mapper's way) a page would show the year 1970.
  */
 class EventEnvelopeJsonTest {
 
